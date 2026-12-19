@@ -1,0 +1,214 @@
+/* ================================================================
+   MÓDULO 8 · FLEXBOX
+   ================================================================
+   Al terminar, podrás:
+     - Activar Flexbox y entender el eje principal y el cruzado.
+     - Distribuir y alinear elementos con justify-content y align-items.
+     - Cambiar la dirección, separar con gap y envolver con flex-wrap.
+     - Construir una barra de navegación y centrar un elemento.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   FLEXBOX
+   Se activa en el CONTENEDOR (el padre) con display: flex.
+   Sus hijos directos se vuelven "items" y se acomodan en fila.
+   Dos ejes:
+     - eje PRINCIPAL: la dirección de los items (fila → horizontal)
+     - eje CRUZADO: el perpendicular (fila → vertical)
+   justify-content trabaja en el principal; align-items en el cruzado.
+   Tip: en las DevTools aparece un botón "flex" junto al contenedor
+   que dibuja los ejes y espacios.
+   ================================================================ */
+
+.item {
+    padding: 1rem;
+    min-width: 60px;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    background-color: #6000af;
+    border-radius: 8px;
+}
+
+/* ================================================================
+   1. ACTIVAR FLEXBOX
+   ================================================================ */
+.fila {
+    display: flex;
+
+    /* gap: espacio ENTRE los items (no en los bordes). */
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    background-color: #f1e8fa;
+    border-radius: 8px;
+}
+
+/* ================================================================
+   2. JUSTIFY-CONTENT (eje principal)
+   flex-start · center · flex-end · space-between · space-around · space-evenly
+   ================================================================ */
+.inicio {
+    justify-content: flex-start; /* valor por defecto */
+}
+
+.centro {
+    justify-content: center;
+}
+
+.entre {
+    justify-content: space-between; /* extremos pegados a los bordes */
+}
+
+.alrededor {
+    justify-content: space-around; /* espacio alrededor de cada item */
+}
+
+/* ================================================================
+   3. ALIGN-ITEMS (eje cruzado)
+   stretch (por defecto) · flex-start · center · flex-end
+   ================================================================ */
+.alta {
+    height: 160px;
+    align-items: center; /* centra verticalmente los items */
+}
+
+.item-alto {
+    padding: 2.5rem 1rem;
+}
+
+/* ================================================================
+   4. FLEX-DIRECTION
+   row (por defecto) · column · row-reverse · column-reverse
+   Al cambiar a column, los ejes se intercambian: ahora
+   justify-content trabaja en vertical.
+   ================================================================ */
+.columna {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 200px;
+}
+
+/* ================================================================
+   5. CRECER Y ENVOLVER
+   ================================================================ */
+
+/* flex: 1 → el item crece para ocupar el espacio que sobra. */
+.crece {
+    flex: 1;
+    background-color: #0c57d3;
+}
+
+/* flex-wrap: wrap → si no caben, los items pasan a la siguiente línea.
+   Sin wrap, se encogen para caber en una sola fila. */
+.envolver {
+    flex-wrap: wrap;
+}
+
+.envolver .item {
+    width: 150px;
+}
+
+/* ================================================================
+   6. BARRA DE NAVEGACIÓN
+   Patrón muy común: logo a la izquierda, menú a la derecha.
+   ================================================================ */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #6000af;
+    border-radius: 8px;
+}
+
+.logo {
+    color: #ffffff;
+}
+
+.menu {
+    display: flex;
+    gap: 1.25rem;
+
+    /* quitar los estilos por defecto de la lista */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* ================================================================
+   7. CENTRAR EN AMBOS EJES
+   Las dos líneas más famosas de Flexbox.
+   ================================================================ */
+.centrado-total {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 180px;
+    background-color: #e6eefc;
+    border-radius: 8px;
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Poner display: flex en los items en lugar del contenedor.
+     - Confundir justify-content con align-items (recuerda: principal y cruzado).
+     - Esperar que align-items centre en vertical si el contenedor no tiene más alto que sus items.
+     - Olvidar list-style: none y padding: 0 al convertir una lista en menú.
+
+   🔎 PARA PROFUNDIZAR
+     - Juego Flexbox Froggy: https://flexboxfroggy.com/#es
+     - Guía visual de Flexbox (CSS-Tricks): https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+     - Investiga: align-self, order, flex-grow, flex-shrink y flex-basis.
+   ================================================================ */

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 3 · Cascada, herencia y especificidad</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 3 · Cascada, herencia y especificidad</h1>
+            <p class="nota">
+                Las tres reglas que deciden qué estilo gana cuando varias reglas
+                afectan al mismo elemento.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. Cascada</h2>
+                <p class="cascada">
+                    Dos reglas iguales me dan color. ¿Cuál gana?
+                </p>
+                <p class="nota">
+                    Gana la última que aparece en el archivo (verde).
+                </p>
+            </section>
+
+            <section class="ejemplo herencia">
+                <h2>2. Herencia</h2>
+                <p>
+                    Este párrafo no tiene reglas propias, pero hereda el color y
+                    la fuente de su sección.
+                </p>
+                <p>
+                    El borde de la sección <strong>no</strong> se hereda: los
+                    párrafos no tienen borde.
+                </p>
+                <p class="sin-heredar">
+                    Este párrafo usa <code>color: initial</code> para no heredar
+                    el color.
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. Especificidad</h2>
+                <p id="intro" class="resaltado">
+                    Tengo un id, una clase y soy un párrafo. ¿De qué color me
+                    veo?
+                </p>
+                <p class="nota">
+                    Gana la regla del id (rojo), aunque esté escrita primero.
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. Compruébalo en las DevTools</h2>
+                <p class="nota">
+                    Clic derecho sobre el párrafo anterior → Inspeccionar. En el
+                    panel Estilos verás las tres reglas: las que perdieron
+                    aparecen tachadas.
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

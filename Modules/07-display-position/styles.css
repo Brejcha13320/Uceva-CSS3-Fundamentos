@@ -1,0 +1,221 @@
+/* ================================================================
+   MÓDULO 7 · DISPLAY Y POSITION
+   ================================================================
+   Al terminar, podrás:
+     - Cambiar el comportamiento de un elemento con display.
+     - Diferenciar display: none de visibility: hidden.
+     - Ubicar elementos con position relative, absolute, fixed y sticky.
+     - Controlar qué elemento queda encima con z-index.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   1. DISPLAY
+   Cada elemento HTML ya es de bloque o en línea por defecto
+   (h1, p, div → block; span, a, strong → inline). display lo cambia.
+   Usamos clases (.demo-block…) y no "div { }" para no afectar
+   a TODOS los div de la página.
+   ================================================================ */
+.demo {
+    padding: 0.4rem 0.6rem;
+    margin: 0.25rem;
+    background-color: #f1e8fa;
+    border: 1px solid #6000af;
+}
+
+/* block: empieza en línea nueva y ocupa todo el ancho. */
+.demo-block {
+    display: block;
+}
+
+/* inline: fluye con el texto. IGNORA width, height y margin vertical. */
+.demo-inline {
+    display: inline;
+    width: 500px; /* ← no tiene efecto en inline: compruébalo */
+}
+
+/* inline-block: va en línea, pero respeta width, height y márgenes. */
+.demo-inline-block {
+    display: inline-block;
+    width: 160px;
+    text-align: center;
+}
+
+/* none: el elemento desaparece y NO ocupa espacio. */
+.demo-none {
+    display: none;
+}
+
+/* visibility: hidden lo oculta, pero su espacio se conserva. */
+.demo-hidden {
+    visibility: hidden;
+}
+
+/* ================================================================
+   2. POSITION
+     static   → valor por defecto: sigue el flujo normal.
+     relative → se mueve respecto a SU posición original;
+                su espacio original se conserva.
+     absolute → sale del flujo y se ubica respecto al ancestro
+                más cercano que tenga position (que no sea static).
+     fixed    → se ubica respecto a la VENTANA: no se mueve con el scroll.
+     sticky   → normal hasta que llega a un borde; ahí se queda pegado.
+   Con position se usan top, right, bottom y left.
+   ================================================================ */
+.producto {
+    position: relative; /* hace de "referencia" para la etiqueta */
+    max-width: 300px;
+    padding: 1.5rem 1rem 1rem;
+    border: 1px solid #c0c7d2;
+    border-radius: 10px;
+}
+
+.etiqueta {
+    position: absolute;
+    top: -10px; /* 10px por encima del borde superior de .producto */
+    right: 12px; /* 12px desde el borde derecho de .producto */
+    padding: 0.2rem 0.6rem;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background-color: #d83729;
+    border-radius: 999px;
+}
+
+.desplazado {
+    position: relative;
+    left: 30px; /* se corre 30px a la derecha de donde estaría */
+    color: #0c57d3;
+}
+
+/* ================================================================
+   3. Z-INDEX
+   Cuando dos elementos posicionados se superponen, el de mayor
+   z-index queda encima. Solo funciona en elementos con position
+   distinta de static.
+   ================================================================ */
+.escenario {
+    position: relative;
+    height: 170px;
+}
+
+.capa {
+    position: absolute;
+    width: 160px;
+    height: 100px;
+    padding: 0.5rem;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.capa-1 {
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background-color: #6000af;
+}
+
+.capa-2 {
+    top: 30px;
+    left: 90px;
+    z-index: 3; /* el más alto: queda encima de todos */
+    background-color: #0c57d3;
+}
+
+.capa-3 {
+    top: 60px;
+    left: 180px;
+    z-index: 2;
+    background-color: #e07a00;
+}
+
+/* ================================================================
+   4. STICKY Y FIXED
+   ================================================================ */
+.desplazable {
+    height: 160px;
+    overflow-y: auto; /* agrega barra de scroll si el contenido no cabe */
+    border: 1px solid #c0c7d2;
+    border-radius: 8px;
+}
+
+.pegajoso {
+    position: sticky;
+    top: 0; /* se pega al llegar al borde superior del recuadro */
+    margin: 0;
+    padding: 0.5rem;
+    color: #ffffff;
+    background-color: #6000af;
+}
+
+.desplazable p {
+    padding: 0 0.5rem;
+}
+
+/* fixed: siempre en la esquina inferior derecha de la VENTANA. */
+.boton-arriba {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #6000af;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Usar position: absolute sin un padre con position: relative: el elemento se ubica respecto a toda la página.
+     - Esperar que width funcione en un elemento inline.
+     - Poner z-index a un elemento sin position.
+     - Usar position para acomodar toda la página: para eso existen Flexbox y Grid.
+
+   🔎 PARA PROFUNDIZAR
+     - MDN · display: https://developer.mozilla.org/es/docs/Web/CSS/display
+     - MDN · position: https://developer.mozilla.org/es/docs/Web/CSS/position
+     - Investiga: los contextos de apilamiento (stacking context) y la propiedad inset.
+   ================================================================ */

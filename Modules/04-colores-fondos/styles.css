@@ -1,0 +1,187 @@
+/* ================================================================
+   MÓDULO 4 · COLORES, FONDOS Y VARIABLES
+   ================================================================
+   Al terminar, podrás:
+     - Escribir un color en hexadecimal, RGB y HSL.
+     - Aplicar colores de texto, fondo y degradados.
+     - Diferenciar rgba de opacity.
+     - Guardar colores en variables CSS para reutilizarlos.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   VARIABLES CSS (propiedades personalizadas)
+   Se declaran en :root (la raíz del documento) para usarlas en todo
+   el archivo. Su nombre empieza con dos guiones: --nombre.
+   Se usan con var(--nombre).
+   Ventaja: si el color institucional cambia, se edita UNA línea.
+   ================================================================ */
+:root {
+    --color-primario: #6000af;
+    --color-primario-claro: #f1e8fa;
+    --color-secundario: #0c57d3;
+    --color-texto: #333333;
+}
+
+h1,
+h2 {
+    color: var(--color-primario);
+}
+
+/* ================================================================
+   1. FORMAS DE ESCRIBIR UN COLOR
+   - Nombre: red, blue, purple… (solo 140 nombres, poco precisos)
+   - Hexadecimal: #RRGGBB, rojo-verde-azul en base 16 (el más usado)
+   - rgb(rojo, verde, azul), cada uno de 0 a 255
+   - hsl(tono 0-360, saturación %, luminosidad %): fácil de aclarar u oscurecer
+   Los cuatro ejemplos de abajo son EXACTAMENTE el mismo color.
+   ================================================================ */
+.muestras {
+    display: flex; /* pone las muestras en fila (módulo 8) */
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.muestra {
+    width: 160px;
+    padding: 2rem 0.5rem;
+    color: #ffffff; /* color → color del TEXTO */
+    text-align: center;
+    border-radius: 8px;
+}
+
+.muestra-hex {
+    background-color: #6000af; /* background-color → color del FONDO */
+}
+
+.muestra-rgb {
+    background-color: rgb(96, 0, 175);
+}
+
+.muestra-hsl {
+    background-color: hsl(273, 100%, 34%);
+}
+
+.muestra-variable {
+    background-color: var(--color-primario);
+}
+
+/* ================================================================
+   2. TRANSPARENCIA
+   rgba(r, g, b, alfa): el cuarto valor va de 0 (invisible) a 1 (sólido).
+   Solo afecta al color donde lo usas.
+   opacity: afecta al elemento COMPLETO, con su texto e hijos.
+   ================================================================ */
+.fondo-cuadros {
+    padding: 1rem;
+    background-color: #0c57d3;
+    border-radius: 8px;
+}
+
+.caja-rgba,
+.caja-opacity {
+    margin: 0.5rem 0;
+    padding: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.caja-rgba {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.caja-opacity {
+    background-color: #ffffff;
+    opacity: 0.5;
+}
+
+/* ================================================================
+   3. DEGRADADOS
+   Son imágenes generadas por CSS: se escriben en background-image.
+   linear-gradient(dirección, color1, color2, …)
+   radial-gradient(forma, color1, color2, …)
+   ================================================================ */
+.degradado-lineal,
+.degradado-radial {
+    margin-bottom: 0.75rem;
+    padding: 2rem;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.degradado-lineal {
+    background-image: linear-gradient(to right, #6000af, #0c57d3);
+}
+
+.degradado-radial {
+    background-image: radial-gradient(circle, #e07a00, #6000af);
+}
+
+/* ================================================================
+   4. VARIABLES EN ACCIÓN
+   ================================================================ */
+.boton-primario {
+    padding: 0.6rem 1.2rem;
+    color: #ffffff;
+    background-color: var(--color-primario);
+    border: none;
+    border-radius: 6px;
+}
+
+/* Contraste: el texto debe leerse bien sobre su fondo.
+   Revísalo con https://webaim.org/resources/contrastchecker/ */
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Escribir el hexadecimal sin #: color: 6000af; no funciona.
+     - Confundir color (texto) con background-color (fondo).
+     - Usar opacity cuando solo querías un fondo transparente: el texto también se desvanece.
+     - Declarar una variable sin los dos guiones o usarla sin var().
+
+   🔎 PARA PROFUNDIZAR
+     - MDN · Valores de color: https://developer.mozilla.org/es/docs/Web/CSS/color_value
+     - MDN · Variables CSS: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties
+     - Generador de degradados: https://cssgradient.io/
+     - Investiga: background-image con url(), background-size: cover y paletas de color accesibles.
+   ================================================================ */

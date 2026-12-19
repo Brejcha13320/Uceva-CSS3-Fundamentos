@@ -1,0 +1,183 @@
+/* ================================================================
+   MÓDULO 2 · PSEUDO-CLASES Y PSEUDO-ELEMENTOS
+   ================================================================
+   Al terminar, podrás:
+     - Cambiar estilos cuando el usuario pasa el mouse, hace clic o escribe en un campo.
+     - Seleccionar elementos por su posición: primero, último, pares o impares.
+     - Agregar contenido decorativo con ::before y ::after.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   1. PSEUDO-CLASES DE ESTADO
+   Una pseudo-clase empieza con DOS PUNTOS (:) y se pega al selector,
+   sin espacio: .boton:hover  (con espacio significaría otra cosa).
+   ================================================================ */
+
+.enlace {
+    color: #0c57d3;
+    text-decoration: none;
+}
+
+/* :hover → cuando el mouse está encima. */
+.enlace:hover {
+    text-decoration: underline;
+}
+
+.boton {
+    padding: 0.6rem 1.2rem;
+    color: #ffffff;
+    background-color: #6000af;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer; /* muestra la "manito" del mouse */
+
+    /* transition suaviza el cambio entre estados en vez de hacerlo de golpe. */
+    transition: background-color 0.2s;
+}
+
+.boton:hover {
+    background-color: #45007e;
+}
+
+/* :active → mientras se mantiene presionado el clic. */
+.boton:active {
+    transform: scale(0.96);
+}
+
+.campo {
+    padding: 0.4rem;
+    border: 2px solid #c0c7d2;
+    border-radius: 6px;
+}
+
+/* :focus → el campo en el que se está escribiendo.
+   Importante para accesibilidad: quien navega con teclado necesita ver dónde está. */
+.campo:focus {
+    border-color: #6000af;
+    outline: 3px solid #d9c2f0;
+}
+
+/* ::placeholder es un pseudo-elemento: el texto de ayuda del campo. */
+.campo::placeholder {
+    color: #999999;
+}
+
+/* ================================================================
+   2. PSEUDO-CLASES DE POSICIÓN
+   ================================================================ */
+
+/* :first-child → el primer hijo de su padre. */
+.pasos li:first-child {
+    color: #6000af;
+    font-weight: bold;
+}
+
+/* :last-child → el último hijo. */
+.pasos li:last-child {
+    color: #d83729;
+    font-weight: bold;
+}
+
+/* :nth-child(n) → por número de posición.
+   even = pares, odd = impares, 3 = el tercero, 3n = cada tres. */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+    padding: 0.5rem;
+    text-align: left;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: #f4f4f6;
+}
+
+/* Se pueden combinar: fila resaltada al pasar el mouse. */
+.tabla tbody tr:hover {
+    background-color: #e6eefc;
+}
+
+/* ================================================================
+   3. PSEUDO-ELEMENTOS
+   Empiezan con DOBLE dos puntos (::). Seleccionan una PARTE de un
+   elemento o crean contenido decorativo que no está en el HTML.
+   ================================================================ */
+
+/* ::before y ::after necesitan la propiedad content para aparecer. */
+.cita::before {
+    content: "“";
+    color: #6000af;
+    font-size: 1.5rem;
+}
+
+.cita::after {
+    content: "”";
+    color: #6000af;
+    font-size: 1.5rem;
+}
+
+/* ::first-letter → la primera letra del texto. */
+.parrafo-inicial::first-letter {
+    float: left;
+    margin-right: 0.3rem;
+    color: #6000af;
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Poner un espacio antes de la pseudo-clase: ".boton :hover" busca hijos del botón.
+     - Quitar el outline del :focus sin reemplazarlo: quien usa teclado se pierde.
+     - Olvidar content en ::before o ::after: sin content no aparece nada.
+     - Usar ::before para contenido importante: los lectores de pantalla pueden ignorarlo.
+
+   🔎 PARA PROFUNDIZAR
+     - MDN · Pseudo-clases: https://developer.mozilla.org/es/docs/Web/CSS/Pseudo-classes
+     - MDN · Pseudo-elementos: https://developer.mozilla.org/es/docs/Web/CSS/Pseudo-elements
+     - Investiga: :not(), :focus-visible, :checked, :invalid y la propiedad transition.
+   ================================================================ */

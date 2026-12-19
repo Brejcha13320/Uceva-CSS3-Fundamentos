@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 6 · Modelo de caja y medidas</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 6 · Modelo de caja y medidas</h1>
+            <p class="nota">
+                Todo elemento es una caja: contenido, padding, borde y margin.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. Las cuatro capas</h2>
+                <div class="zona-margin">
+                    <div class="caja-capas">Contenido</div>
+                </div>
+                <p class="nota">
+                    Lo naranja es el margin, el borde es morado y el padding es
+                    el espacio claro alrededor del texto.
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>2. box-sizing</h2>
+                <div class="caja-content-box">
+                    content-box: mide 300px + padding + borde = 344px
+                </div>
+                <div class="caja-border-box">
+                    border-box: mide exactamente 300px
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. Atajos de margin y padding</h2>
+                <div class="atajo atajo-1">padding: 1rem;</div>
+                <div class="atajo atajo-2">padding: 0.5rem 2rem;</div>
+                <div class="atajo atajo-4">
+                    padding: 0.25rem 1rem 1.5rem 3rem;
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. Tarjeta centrada</h2>
+                <div class="tarjeta">
+                    <h3>Ana Gómez</h3>
+                    <p>Ingeniería de Sistemas · Tuluá</p>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>5. Medidas relativas</h2>
+                <div class="barra barra-25">25%</div>
+                <div class="barra barra-50">50%</div>
+                <div class="barra barra-rem">20rem</div>
+                <p class="nota">
+                    Cambia el ancho de la ventana: las barras en % se ajustan,
+                    la de rem no.
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

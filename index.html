@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Guía práctica de CSS · Programación Web 1</title>
+        <!-- Pico CSS solo da formato de lectura a esta página índice.
+         Los módulos usan únicamente su propio archivo styles.css. -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+        />
+    </head>
+
+    <body>
+        <header class="container">
+            <h1>Guía práctica de CSS</h1>
+            <p>Programación Web 1 · Facultad de Ingenierías · UCEVA</p>
+        </header>
+
+        <main class="container">
+            <section>
+                <h2>Cómo usar esta guía</h2>
+                <p>
+                    Cada módulo es una carpeta con dos archivos:
+                    <code>index.html</code>, la página de ejemplo, y
+                    <code>styles.css</code>, donde está toda la explicación en
+                    comentarios. Abre la página en el navegador y el archivo CSS
+                    en VS Code: lee cada bloque y
+                    <strong>cambia sus valores</strong> para ver qué pasa.
+                    Recorre los módulos en orden: cada uno se apoya en los
+                    anteriores.
+                </p>
+                <p>Cada <code>styles.css</code> termina con dos apartados:</p>
+                <ul>
+                    <li>
+                        <strong>⚠ Errores comunes:</strong> lo que más falla al
+                        empezar.
+                    </li>
+                    <li>
+                        <strong>🔎 Para profundizar:</strong> recursos y temas
+                        para investigar por tu cuenta.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Antes de empezar</h2>
+                <ol>
+                    <li>
+                        Instala
+                        <a href="https://code.visualstudio.com/"
+                            >Visual Studio Code</a
+                        >
+                        y su extensión <strong>Live Server</strong>.
+                    </li>
+                    <li>
+                        Abre esta carpeta en VS Code con
+                        <em>Archivo → Abrir carpeta</em>.
+                    </li>
+                    <li>
+                        Abre el <code>index.html</code> de un módulo con clic
+                        derecho → <em>Open with Live Server</em>.
+                    </li>
+                    <li>
+                        Pon VS Code y el navegador lado a lado: cada vez que
+                        guardes el CSS, el navegador se actualiza solo.
+                    </li>
+                    <li>
+                        Ten a mano las DevTools (F12): te muestran qué reglas se
+                        aplican a cada elemento.
+                    </li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Módulos</h2>
+                <div class="overflow-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Tema</th>
+                                <th scope="col">Lo esencial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <a href="./Modules/01-selectores/index.html"
+                                        >Selectores</a
+                                    >
+                                </td>
+                                <td>
+                                    Tipo, clase, id, agrupación, combinados y de
+                                    atributo
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <a
+                                        href="./Modules/02-pseudo-clases/index.html"
+                                        >Pseudo-clases y pseudo-elementos</a
+                                    >
+                                </td>
+                                <td>
+                                    :hover, :focus, :nth-child, ::before,
+                                    ::after
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <a
+                                        href="./Modules/03-cascada-especificidad/index.html"
+                                        >Cascada, herencia y especificidad</a
+                                    >
+                                </td>
+                                <td>Qué regla gana y por qué</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>
+                                    <a
+                                        href="./Modules/04-colores-fondos/index.html"
+                                        >Colores, fondos y variables</a
+                                    >
+                                </td>
+                                <td>
+                                    Hex, RGB, HSL, rgba, degradados, variables
+                                    CSS
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>
+                                    <a href="./Modules/05-tipografia/index.html"
+                                        >Tipografía y texto</a
+                                    >
+                                </td>
+                                <td>
+                                    font-family, Google Fonts, tamaños en rem,
+                                    interlineado
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>
+                                    <a
+                                        href="./Modules/06-modelo-de-caja/index.html"
+                                        >Modelo de caja y medidas</a
+                                    >
+                                </td>
+                                <td>
+                                    padding, border, margin, box-sizing, px, %,
+                                    rem
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>
+                                    <a
+                                        href="./Modules/07-display-position/index.html"
+                                        >Display y position</a
+                                    >
+                                </td>
+                                <td>
+                                    block, inline, none, relative, absolute,
+                                    fixed, sticky, z-index
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>
+                                    <a href="./Modules/08-flexbox/index.html"
+                                        >Flexbox</a
+                                    >
+                                </td>
+                                <td>
+                                    justify-content, align-items, gap, wrap,
+                                    barra de navegación
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>
+                                    <a href="./Modules/09-grid/index.html"
+                                        >CSS Grid</a
+                                    >
+                                </td>
+                                <td>
+                                    Columnas con fr, span, galería adaptable,
+                                    áreas
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>
+                                    <a href="./Modules/10-responsive/index.html"
+                                        >Diseño responsive</a
+                                    >
+                                </td>
+                                <td>
+                                    viewport, mobile first, media queries,
+                                    imágenes fluidas
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Taller</h2>
+                <p>
+                    Cuando termines los módulos, desarrolla el
+                    <a href="Tasks/taller.html"
+                        >Taller de CSS: Sitio web de un emprendimiento</a
+                    >. Allí encontrarás los requisitos, la forma de entrega y la
+                    rúbrica de evaluación.
+                </p>
+            </section>
+
+            <section>
+                <h2>Recursos para seguir aprendiendo</h2>
+                <ul>
+                    <li>
+                        <a href="https://developer.mozilla.org/es/docs/Web/CSS"
+                            >MDN Web Docs: CSS</a
+                        >: la referencia técnica más completa.
+                    </li>
+                    <li>
+                        <a href="https://flukeout.github.io/">CSS Diner</a>:
+                        juego para practicar selectores.
+                    </li>
+                    <li>
+                        <a href="https://flexboxfroggy.com/#es"
+                            >Flexbox Froggy</a
+                        >
+                        y
+                        <a href="https://cssgridgarden.com/#es">Grid Garden</a>:
+                        juegos para Flexbox y Grid.
+                    </li>
+                    <li>
+                        <a
+                            href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+                            >Guía visual de Flexbox</a
+                        >
+                        y
+                        <a
+                            href="https://css-tricks.com/snippets/css/complete-guide-grid/"
+                            >de Grid</a
+                        >
+                        (CSS-Tricks).
+                    </li>
+                    <li>
+                        <a href="https://cssreference.io/">CSS Reference</a>:
+                        guía visual de propiedades.
+                    </li>
+                    <li>
+                        <a href="https://jigsaw.w3.org/css-validator/"
+                            >Validador de CSS del W3C</a
+                        >: revisa que tu CSS no tenga errores.
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="container">
+            <p>
+                <small
+                    >Programación Web 1 · Unidad Central del Valle del
+                    Cauca</small
+                >
+            </p>
+        </footer>
+    </body>
+</html>

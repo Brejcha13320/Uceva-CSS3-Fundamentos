@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Taller de CSS · Sitio web de un emprendimiento</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+        />
+    </head>
+
+    <body>
+        <header class="container">
+            <nav>
+                <ul>
+                    <li><strong>Programación Web 1</strong></li>
+                </ul>
+                <ul>
+                    <li><a href="#requisitos">Requisitos</a></li>
+                    <li><a href="#git">Ramas y commits</a></li>
+                    <li><a href="#rubrica">Rúbrica</a></li>
+                    <li><a href="#entrega">Entrega</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section>
+                <h1>Taller de CSS: Sitio web de un emprendimiento</h1>
+                <p>
+                    Construirás y diseñarás el sitio web de un emprendimiento:
+                    una cafetería, una tienda, un gimnasio, un servicio técnico
+                    o cualquier negocio, real o inventado. El objetivo es crear
+                    un sitio ordenado, atractivo y adaptable a cualquier
+                    pantalla, usando
+                    <strong>una sola hoja de estilos externa</strong>.
+                </p>
+                <p>
+                    El sitio se construye desde cero: primero escribe un HTML
+                    sencillo, semántico y válido, y luego concentra el trabajo
+                    en el CSS, que es lo que se evalúa principalmente en este
+                    taller.
+                </p>
+            </section>
+
+            <section>
+                <h2>Estructura de carpetas</h2>
+                <pre><code>sitio-emprendimiento/
+├── index.html
+├── catalogo.html
+├── contacto.html
+├── nosotros.html
+├── css/
+│   └── styles.css
+├── img/
+└── README.md</code></pre>
+                <p>
+                    Nombres en minúsculas, sin espacios ni tildes. Usa guiones:
+                    <code>mi-foto.jpg</code>.
+                </p>
+            </section>
+
+            <section id="requisitos">
+                <h2>Requisitos</h2>
+
+                <article>
+                    <header>
+                        <h3>1. Hoja de estilos y organización</h3>
+                        <p>Módulos 1 y 3</p>
+                    </header>
+                    <ol>
+                        <li>
+                            Un único archivo <code>css/styles.css</code>,
+                            enlazado con <code>&lt;link&gt;</code> en las 4
+                            páginas.
+                        </li>
+                        <li>
+                            Sin estilos inline (<code>style="…"</code>) ni
+                            bloques <code>&lt;style&gt;</code> en el HTML.
+                        </li>
+                        <li>
+                            El archivo organizado por secciones con comentarios:
+                            base, encabezado, inicio, catálogo, contacto,
+                            nosotros y responsive.
+                        </li>
+                        <li>
+                            Estilos aplicados con clases; nombres en minúsculas,
+                            con guiones y según su función
+                            (<code>.tarjeta</code>, no <code>.azul</code>).
+                        </li>
+                        <li>Sin <code>!important</code>.</li>
+                        <li>
+                            HTML semántico (<code>header</code>,
+                            <code>nav</code>, <code>main</code>,
+                            <code>footer</code>) y válido en las 4 páginas, con
+                            clases e ids donde se necesiten.
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>2. Base: colores, tipografía y caja</h3>
+                        <p>Módulos 4, 5 y 6</p>
+                    </header>
+                    <ol>
+                        <li>
+                            Al menos 3 colores y 1 fuente guardados como
+                            variables en <code>:root</code> y usados con
+                            <code>var()</code>.
+                        </li>
+                        <li>
+                            <code>box-sizing: border-box</code> para todos los
+                            elementos.
+                        </li>
+                        <li>
+                            Una fuente de Google Fonts o una lista de fuentes
+                            con familia de respaldo, definida en
+                            <code>body</code>.
+                        </li>
+                        <li>
+                            Tamaños de texto en <code>rem</code> y un
+                            <code>line-height</code> cómodo para leer.
+                        </li>
+                        <li>
+                            El contenido con un ancho máximo y centrado con
+                            <code>margin: 0 auto</code>.
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>3. Encabezado y navegación (todas las páginas)</h3>
+                        <p>Módulos 2, 7 y 8</p>
+                    </header>
+                    <ol>
+                        <li>
+                            El <code>nav</code> organizado con
+                            <strong>Flexbox</strong>: enlaces en fila, separados
+                            con <code>gap</code> y sin viñetas.
+                        </li>
+                        <li>
+                            Enlaces sin subrayado, con un estilo distinto en
+                            <code>:hover</code> y <code>:focus</code>.
+                        </li>
+                        <li>
+                            El enlace de la página actual resaltado con una
+                            clase (por ejemplo, <code>class="activo"</code>).
+                        </li>
+                        <li>
+                            El encabezado fijo arriba al hacer scroll con
+                            <code>position: sticky</code> y un
+                            <code>z-index</code> que lo mantenga encima del
+                            contenido.
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>4. Inicio · <code>index.html</code></h3>
+                        <p>Módulos 4, 6, 7 y 9</p>
+                    </header>
+                    <ol>
+                        <li>
+                            Una sección de bienvenida con el nombre del
+                            emprendimiento, un eslogan y un botón de llamado a
+                            la acción, sobre un fondo de color, degradado o
+                            imagen.
+                        </li>
+                        <li>
+                            Al menos 6 tarjetas de productos o servicios con
+                            imagen, nombre y precio, con <code>padding</code>,
+                            borde o sombra y <code>border-radius</code>,
+                            organizadas con <strong>Grid</strong>.
+                        </li>
+                        <li>
+                            Una etiqueta (<code>span</code>) en algunas
+                            tarjetas, por ejemplo “Nuevo” u “Oferta”, ubicada en
+                            una esquina con <code>position: absolute</code>.
+                        </li>
+                        <li>
+                            Las imágenes con <code>max-width: 100%</code> y
+                            bordes redondeados.
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>5. Catálogo · <code>catalogo.html</code></h3>
+                        <p>Módulo 2</p>
+                    </header>
+                    <ol>
+                        <li>
+                            Una tabla de precios o de horarios de atención con
+                            <code>caption</code>, <code>thead</code> y
+                            <code>tbody</code>.
+                        </li>
+                        <li>
+                            Tabla con <code>border-collapse: collapse</code> y
+                            <code>padding</code> en las celdas; encabezado con
+                            color de fondo distinto.
+                        </li>
+                        <li>
+                            Filas alternas con <code>:nth-child(even)</code> y
+                            resaltado de fila con <code>:hover</code>; el
+                            <code>caption</code> estilizado como título.
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>6. Contacto · <code>contacto.html</code></h3>
+                        <p>Módulos 2 y 6</p>
+                    </header>
+                    <ol>
+                        <li>
+                            Un formulario de contacto o de pedido con al menos
+                            dos <code>fieldset</code>, cada uno con su
+                            <code>legend</code> destacado, borde,
+                            <code>border-radius</code> y <code>padding</code>.
+                        </li>
+                        <li>
+                            Los campos a todo el ancho y con
+                            <code>padding</code>, con un estilo visible en
+                            <code>:focus</code>.
+                        </li>
+                        <li>
+                            El botón de enviar con colores propios,
+                            <code>cursor: pointer</code> y un estilo en
+                            <code>:hover</code>.
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>7. Nosotros · <code>nosotros.html</code></h3>
+                        <p>Módulos 2, 8 y 9</p>
+                    </header>
+                    <ol>
+                        <li>
+                            La historia, la misión y la visión del
+                            emprendimiento, cada una en un
+                            <code>article</code> con aspecto de tarjeta.
+                        </li>
+                        <li>
+                            El <code>main</code> y un <code>aside</code> (por
+                            ejemplo, horarios o redes sociales) uno al lado del
+                            otro en computador, con Grid o Flexbox.
+                        </li>
+                        <li>
+                            Un testimonio de un cliente en un
+                            <code>blockquote</code> con estilo de cita.
+                        </li>
+                        <li>
+                            Preguntas frecuentes con <code>details</code> y
+                            <code>summary</code>, con
+                            <code>cursor: pointer</code> y un estilo en
+                            <code>:hover</code>.
+                        </li>
+                        <li>
+                            Un mapa o video incrustado con <code>iframe</code> y
+                            ancho fluido (<code>width: 100%</code>).
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>8. Responsive (todas las páginas)</h3>
+                        <p>Módulo 10</p>
+                    </header>
+                    <ol>
+                        <li>
+                            Enfoque <strong>mobile first</strong>: los estilos
+                            base son para celular.
+                        </li>
+                        <li>
+                            Al menos dos media queries con
+                            <code>min-width</code> (por ejemplo, 768px y
+                            1024px).
+                        </li>
+                        <li>
+                            En celular: menú en columna, tarjetas en 1 columna y
+                            la página Nosotros sin columna lateral.
+                        </li>
+                        <li>
+                            En tablet: tarjetas en 2 columnas. En computador:
+                            tarjetas en 3 columnas y el <code>aside</code> al
+                            lado del contenido.
+                        </li>
+                        <li>
+                            Ninguna página con scroll horizontal en celular
+                            (pruébalo con Ctrl + Shift + M en las DevTools).
+                        </li>
+                    </ol>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>
+                            Reto opcional (+0,3 sobre la nota, sin superar 5,0)
+                        </h3>
+                    </header>
+                    <p>
+                        Elige uno. Para resolverlo tendrás que investigar en los
+                        recursos de “Para profundizar” de los módulos:
+                    </p>
+                    <ul>
+                        <li>
+                            Modo oscuro automático con
+                            <code>@media (prefers-color-scheme: dark)</code>,
+                            cambiando solo las variables de <code>:root</code>.
+                        </li>
+                        <li>
+                            Un botón “Volver arriba” con
+                            <code>position: fixed</code> y una transición suave
+                            en <code>:hover</code>.
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <section id="git">
+                <h2>Ramas, commits y publicación</h2>
+
+                <article>
+                    <header>
+                        <h3>Rama principal y ramas de trabajo</h3>
+                    </header>
+                    <p>
+                        El repositorio trabaja con una
+                        <strong>rama principal</strong> (<code>main</code> o
+                        <code>master</code>): es la que se publica en GitHub
+                        Pages y la única que se califica. Nadie trabaja
+                        directamente sobre ella. Cada integrante trabaja en su
+                        propia rama, o en varias, una por cada tarea, con el
+                        estándar:
+                    </p>
+                    <pre><code>feature/&lt;código-de-estudiante&gt;-&lt;descripción&gt;
+
+feature/220123456-menu-flexbox
+feature/220789012-tarjetas-grid</code></pre>
+                    <ul>
+                        <li>
+                            La descripción indica qué haces en esa rama, en
+                            minúsculas, con guiones y sin tildes.
+                        </li>
+                        <li>
+                            Crea cada rama desde la rama principal actualizada:
+                            <code>git switch main</code> y
+                            <code>git pull</code>.
+                        </li>
+                        <li>
+                            Al terminar una tarea, haz merge de tu rama a la
+                            rama principal y sube los cambios con
+                            <code>git push</code>.
+                        </li>
+                        <li>
+                            Integra con frecuencia, no todo al final: cada push
+                            de la rama principal actualiza el sitio en GitHub
+                            Pages.
+                        </li>
+                        <li>
+                            Sube también tu rama a GitHub (<code
+                                >git push -u origin &lt;rama&gt;</code
+                            >) para que en el repositorio se vean las ramas de
+                            todos los integrantes.
+                        </li>
+                    </ul>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>Commits</h3>
+                    </header>
+                    <p>
+                        Todos los commits siguen el estándar
+                        <strong>Conventional Commits</strong> visto en clase:
+                        <code>tipo: descripción</code>, en minúscula y en
+                        infinitivo.
+                    </p>
+                    <pre><code>chore: crear estructura inicial del sitio
+feat: estilizar menú de navegación con flexbox
+feat: organizar tarjetas de productos con grid
+fix: corregir ruta de styles.css en contacto.html</code></pre>
+                    <ul>
+                        <li>
+                            Un commit por cada cambio concreto: no subir todo el
+                            taller en un solo commit.
+                        </li>
+                        <li>
+                            Cada integrante hace commits desde su propia cuenta
+                            de GitHub.
+                        </li>
+                        <li>
+                            No se aceptan mensajes genéricos como
+                            <code>cambios</code>, <code>avance</code> o
+                            <code>final</code>.
+                        </li>
+                    </ul>
+                </article>
+
+                <article>
+                    <header>
+                        <h3>Publicación en GitHub Pages</h3>
+                    </header>
+                    <ol>
+                        <li>El repositorio debe ser público.</li>
+                        <li>
+                            En GitHub, entra a
+                            <strong>Settings → Pages</strong>.
+                        </li>
+                        <li>
+                            En <strong>Source</strong> elige
+                            <strong>Deploy from a branch</strong>.
+                        </li>
+                        <li>
+                            En <strong>Branch</strong> elige tu rama principal y
+                            la carpeta <code>/ (root)</code>. Pulsa
+                            <strong>Save</strong>.
+                        </li>
+                        <li>
+                            Espera unos minutos y abre el enlace para revisar
+                            que todo funcione.
+                        </li>
+                    </ol>
+                    <p>
+                        <strong>Despliegue continuo:</strong> cada vez que se
+                        hace merge de una rama a la rama principal y se sube con
+                        <code>git push</code>, GitHub vuelve a publicar el sitio
+                        en uno o dos minutos.
+                    </p>
+                    <p>
+                        <small
+                            ><strong>Importante:</strong> GitHub Pages distingue
+                            mayúsculas y minúsculas. Si en tu computador una
+                            imagen o el archivo CSS cargan, pero en GitHub Pages
+                            no, revisa que el nombre del archivo y la ruta
+                            coincidan exactamente.</small
+                        >
+                    </p>
+                </article>
+            </section>
+
+            <section id="rubrica">
+                <h2>Rúbrica de evaluación</h2>
+                <div class="overflow-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio</th>
+                                <th scope="col">Qué se revisa</th>
+                                <th scope="col">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Hoja de estilos y organización</td>
+                                <td>
+                                    Un solo archivo externo en las 4 páginas,
+                                    sin estilos inline ni !important, comentado
+                                    por secciones, nombres de clase claros, HTML
+                                    semántico y 0 errores en los validadores de
+                                    HTML y CSS.
+                                </td>
+                                <td>0,7</td>
+                            </tr>
+                            <tr>
+                                <td>Base visual</td>
+                                <td>
+                                    Variables en :root, box-sizing, tipografía
+                                    con respaldo, tamaños en rem y contenedor
+                                    centrado.
+                                </td>
+                                <td>0,5</td>
+                            </tr>
+                            <tr>
+                                <td>Navegación</td>
+                                <td>
+                                    Menú con Flexbox, estados :hover y :focus,
+                                    página actual resaltada, encabezado sticky
+                                    con z-index.
+                                </td>
+                                <td>0,6</td>
+                            </tr>
+                            <tr>
+                                <td>Inicio</td>
+                                <td>
+                                    Sección de bienvenida con fondo, tarjetas
+                                    con modelo de caja y Grid, etiquetas con
+                                    position absolute e imágenes fluidas.
+                                </td>
+                                <td>0,6</td>
+                            </tr>
+                            <tr>
+                                <td>Catálogo y contacto</td>
+                                <td>
+                                    Tabla con filas alternas y hover; formulario
+                                    con campos a todo el ancho, :focus visible y
+                                    botón con hover.
+                                </td>
+                                <td>0,7</td>
+                            </tr>
+                            <tr>
+                                <td>Nosotros</td>
+                                <td>
+                                    Distribución de main y aside, artículos como
+                                    tarjetas, testimonio, preguntas frecuentes y
+                                    mapa o video fluido.
+                                </td>
+                                <td>0,5</td>
+                            </tr>
+                            <tr>
+                                <td>Responsive</td>
+                                <td>
+                                    Mobile first, dos media queries, cambios
+                                    correctos en celular, tablet y computador,
+                                    sin scroll horizontal.
+                                </td>
+                                <td>0,8</td>
+                            </tr>
+                            <tr>
+                                <td>Repositorio y publicación</td>
+                                <td>
+                                    Ramas y commits con los estándares, merges a
+                                    la rama principal de todos los integrantes,
+                                    contribuciones equilibradas, README y sitio
+                                    actualizado en GitHub Pages.
+                                </td>
+                                <td>0,6</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row" colspan="2">Total</th>
+                                <td><strong>5,0</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <p>
+                    <small
+                        >Cada criterio se califica como completo (100 %),
+                        parcial (50 %) o no cumple (0 %). El trabajo debe ser
+                        propio de sus integrantes: el código copiado de otro
+                        trabajo se califica con 0 en ambos trabajos.</small
+                    >
+                </p>
+            </section>
+
+            <section id="entrega">
+                <h2>Entrega</h2>
+                <ul>
+                    <li>
+                        La modalidad de trabajo (número de integrantes) será
+                        indicada por el docente.
+                    </li>
+                    <li>
+                        Sube el proyecto a un repositorio
+                        <strong>público</strong> de GitHub y agrega a todos los
+                        integrantes como colaboradores.
+                    </li>
+                    <li>
+                        Incluye un archivo <code>README.md</code> con el nombre
+                        del proyecto, los integrantes y el enlace de GitHub
+                        Pages.
+                    </li>
+                    <li>
+                        Antes de la fecha indicada por el docente, sube a la
+                        plataforma del curso un PDF con, cada uno por separado:
+                        <ul>
+                            <li>
+                                Los nombres completos de todos los integrantes.
+                            </li>
+                            <li>El enlace del repositorio.</li>
+                            <li>El enlace de GitHub Pages.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>
+                    Solo se califica el código que esté en la rama principal
+                    (<code>main</code> o <code>master</code>) y publicado en
+                    GitHub Pages en la fecha de entrega. Lo que quede en ramas
+                    sin integrar no se tiene en cuenta.
+                </p>
+                <h3>Antes de entregar, verifica</h3>
+                <ul>
+                    <li>
+                        Las 4 páginas cargan <code>css/styles.css</code> desde
+                        el enlace de GitHub Pages.
+                    </li>
+                    <li>
+                        Probaste el sitio en modo celular, tablet y computador
+                        con las DevTools.
+                    </li>
+                    <li>
+                        Pasaste <code>styles.css</code> por el validador de CSS
+                        y las 4 páginas por el validador de HTML, sin errores.
+                    </li>
+                    <li>
+                        Todo el trabajo de las ramas está integrado en la rama
+                        principal.
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="container">
+            <hr />
+            <p>
+                <small
+                    >Programación Web 1 · Taller de CSS · Unidad Central del
+                    Valle del Cauca</small
+                >
+            </p>
+        </footer>
+    </body>
+</html>

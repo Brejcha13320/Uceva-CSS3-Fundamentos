@@ -1,0 +1,147 @@
+/* ================================================================
+   MÓDULO 5 · TIPOGRAFÍA Y TEXTO
+   ================================================================
+   Al terminar, podrás:
+     - Definir fuentes con familias de respaldo y usar Google Fonts.
+     - Ajustar tamaño, grosor, interlineado y alineación del texto.
+     - Transformar y decorar el texto (mayúsculas, subrayado, espaciado).
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   GOOGLE FONTS
+   La fuente "Open Sans" se carga con un <link> en el <head> del HTML
+   (mira index.html). Después se puede usar en font-family.
+   ================================================================ */
+
+/* ================================================================
+   1. FAMILIA TIPOGRÁFICA
+   font-family recibe una LISTA separada por comas: si el equipo no
+   tiene la primera fuente, usa la siguiente. Siempre termina con una
+   familia genérica: sans-serif, serif o monospace.
+   Los nombres con espacios van entre comillas.
+   Como font-family se HEREDA, basta con ponerla en body.
+   ================================================================ */
+body {
+    font-family: "Open Sans", Arial, sans-serif;
+}
+
+.noticia h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    /* font-size: tamaño del texto.
+       rem es relativo al tamaño raíz (16px por defecto): 2rem = 32px.
+       Se recomienda rem porque respeta el tamaño que el usuario
+       configuró en su navegador. */
+    font-size: 2rem;
+
+    /* line-height sin unidad multiplica el tamaño de la fuente. */
+    line-height: 1.2;
+    color: #222222;
+}
+
+/* ================================================================
+   2. GROSOR, ESTILO Y TRANSFORMACIÓN
+   ================================================================ */
+.categoria {
+    color: #6000af;
+
+    /* font-weight: 400 = normal, 700 = negrita. */
+    font-weight: 700;
+
+    /* text-transform: uppercase, lowercase o capitalize.
+       Cambia cómo se VE; el texto del HTML sigue igual. */
+    text-transform: uppercase;
+
+    /* letter-spacing: espacio entre letras. */
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+}
+
+.resumen {
+    /* font-style: italic pone el texto en cursiva. */
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #555555;
+}
+
+/* ================================================================
+   3. PÁRRAFOS
+   ================================================================ */
+.noticia p {
+    /* 1.6 a 1.8 de interlineado hace más cómoda la lectura. */
+    line-height: 1.7;
+
+    /* text-align: left, center, right o justify.
+       justify puede dejar huecos grandes entre palabras: úsalo con cuidado. */
+    text-align: left;
+
+    /* max-width en ch limita la línea a unos 70 caracteres: ideal para leer. */
+    max-width: 70ch;
+}
+
+/* ================================================================
+   4. ENLACES
+   text-decoration controla el subrayado.
+   ================================================================ */
+.noticia a {
+    color: #0c57d3;
+    text-decoration: none;
+}
+
+.noticia a:hover {
+    text-decoration: underline;
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Escribir font-family sin familia de respaldo.
+     - Olvidar las comillas en nombres con espacios: Open Sans → "Open Sans".
+     - Tamaños fijos en px para todo el texto: no respetan la configuración del usuario.
+     - Usar text-transform: uppercase en párrafos largos: cuesta leerlos.
+
+   🔎 PARA PROFUNDIZAR
+     - Google Fonts: https://fonts.google.com/
+     - MDN · Estilizar texto: https://developer.mozilla.org/es/docs/Learn/CSS/Styling_text/Fundamentals
+     - Investiga: font-size con clamp() para tamaños fluidos, @font-face y la propiedad text-shadow.
+   ================================================================ */

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 8 · Flexbox</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 8 · Flexbox</h1>
+            <p class="nota">
+                Organiza elementos en una dirección (fila o columna) y los
+                alinea con pocas líneas.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. Activar Flexbox</h2>
+                <div class="fila">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>2. justify-content: distribuir en el eje principal</h2>
+                <p class="nota">flex-start</p>
+                <div class="fila inicio">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                </div>
+                <p class="nota">center</p>
+                <div class="fila centro">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                </div>
+                <p class="nota">space-between</p>
+                <div class="fila entre">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                </div>
+                <p class="nota">space-around</p>
+                <div class="fila alrededor">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. align-items: alinear en el eje cruzado</h2>
+                <div class="fila alta">
+                    <div class="item">1</div>
+                    <div class="item item-alto">2</div>
+                    <div class="item">3</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. flex-direction: column</h2>
+                <div class="columna">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>5. Crecer y envolver</h2>
+                <div class="fila">
+                    <div class="item">fijo</div>
+                    <div class="item crece">
+                        flex: 1 (toma el espacio libre)
+                    </div>
+                    <div class="item">fijo</div>
+                </div>
+                <div class="fila envolver">
+                    <div class="item">1</div>
+                    <div class="item">2</div>
+                    <div class="item">3</div>
+                    <div class="item">4</div>
+                    <div class="item">5</div>
+                    <div class="item">6</div>
+                    <div class="item">7</div>
+                    <div class="item">8</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>6. Caso real: barra de navegación</h2>
+                <header class="barra">
+                    <strong class="logo">Mi sitio</strong>
+                    <nav>
+                        <ul class="menu">
+                            <li><a href="#">Inicio</a></li>
+                            <li><a href="#">Cursos</a></li>
+                            <li><a href="#">Contacto</a></li>
+                        </ul>
+                    </nav>
+                </header>
+            </section>
+
+            <section class="ejemplo">
+                <h2>7. Caso real: centrar en ambos ejes</h2>
+                <div class="centrado-total">
+                    <div class="item">¡Centrado!</div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 7 · Display y position</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 7 · Display y position</h1>
+            <p class="nota">
+                Cómo se acomoda cada elemento en la página y cómo moverlo de su
+                lugar.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. display</h2>
+                <h3>block</h3>
+                <span class="demo demo-block">span con display: block</span>
+                <span class="demo demo-block"
+                    >otro span con display: block</span
+                >
+                <h3>inline</h3>
+                <div class="demo demo-inline">div con display: inline</div>
+                <div class="demo demo-inline">otro div inline</div>
+                <h3>inline-block</h3>
+                <div class="demo demo-inline-block">inline-block</div>
+                <div class="demo demo-inline-block">con ancho propio</div>
+                <div class="demo demo-inline-block">y en la misma línea</div>
+                <h3>none</h3>
+                <p>
+                    Aquí hay un elemento oculto:
+                    <span class="demo demo-none">no me ves</span> (no ocupa
+                    espacio).
+                </p>
+                <p>
+                    Aquí uno invisible:
+                    <span class="demo demo-hidden">no me ves</span> (sí ocupa
+                    espacio).
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>2. position: relative y absolute</h2>
+                <div class="producto">
+                    <span class="etiqueta">Nuevo</span>
+                    <h3>Curso de CSS</h3>
+                    <p>La etiqueta se ubica en la esquina de esta tarjeta.</p>
+                </div>
+                <p>
+                    <span class="desplazado"
+                        >Este texto está desplazado con position:
+                        relative.</span
+                    >
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. z-index: ¿quién va encima?</h2>
+                <div class="escenario">
+                    <div class="capa capa-1">z-index: 1</div>
+                    <div class="capa capa-2">z-index: 3</div>
+                    <div class="capa capa-3">z-index: 2</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. position: sticky</h2>
+                <div class="desplazable">
+                    <h3 class="pegajoso">
+                        Encabezado sticky: se queda arriba al hacer scroll aquí
+                        dentro
+                    </h3>
+                    <p>Desplázate dentro de este recuadro.</p>
+                    <p>
+                        El encabezado se mueve con el contenido hasta tocar el
+                        borde superior.
+                    </p>
+                    <p>Ahí se queda pegado.</p>
+                    <p>Es ideal para menús y encabezados de tablas.</p>
+                    <p>Sigue bajando…</p>
+                    <p>Fin del recuadro.</p>
+                </div>
+            </section>
+
+            <a class="boton-arriba" href="#">↑ Arriba</a>
+        </main>
+    </body>
+</html>

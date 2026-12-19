@@ -1,0 +1,195 @@
+/* ================================================================
+   MÓDULO 6 · MODELO DE CAJA Y MEDIDAS
+   ================================================================
+   Al terminar, podrás:
+     - Explicar el modelo de caja: contenido, padding, border y margin.
+     - Usar box-sizing: border-box para que el ancho sea el que escribes.
+     - Usar los atajos de margin y padding y centrar una caja.
+     - Elegir entre px, %, rem y vw.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   1. EL MODELO DE CAJA
+   De adentro hacia afuera:
+     contenido → width y height
+     padding   → relleno INTERNO, entre el contenido y el borde (toma el fondo)
+     border    → el borde
+     margin    → espacio EXTERNO, separa la caja de las demás (siempre transparente)
+   Abre las DevTools: en "Calculado" verás este mismo diagrama.
+   ================================================================ */
+.zona-margin {
+    display: inline-block;
+    background-color: #fdebd3; /* solo para VER el margin de la caja interior */
+}
+
+.caja-capas {
+    width: 220px;
+    padding: 30px; /* relleno interno */
+    border: 6px solid #6000af; /* grosor, estilo y color */
+    margin: 25px; /* espacio externo */
+    background-color: #e6eefc; /* el fondo cubre contenido + padding */
+    text-align: center;
+}
+
+/* ================================================================
+   2. box-sizing
+   Por defecto (content-box), width es SOLO el contenido:
+     ancho real = width + padding izquierdo y derecho + bordes
+   Con border-box, width ya incluye padding y borde.
+   Por eso casi todos los proyectos empiezan con:
+     *, *::before, *::after { box-sizing: border-box; }
+   (está en la base de este archivo).
+   ================================================================ */
+.caja-content-box,
+.caja-border-box {
+    width: 300px;
+    margin-bottom: 0.75rem;
+    padding: 20px;
+    border: 2px solid #0c57d3;
+    background-color: #e6eefc;
+}
+
+.caja-content-box {
+    box-sizing: content-box; /* 300 + 20 + 20 + 2 + 2 = 344px */
+}
+
+.caja-border-box {
+    box-sizing: border-box; /* exactamente 300px */
+}
+
+/* ================================================================
+   3. ATAJOS DE MARGIN Y PADDING (en sentido de las manecillas del reloj)
+     1 valor:  todos los lados
+     2 valores: arriba/abajo  izquierda/derecha
+     4 valores: arriba  derecha  abajo  izquierda
+   También existen por lado: padding-top, margin-left, etc.
+   ================================================================ */
+.atajo {
+    margin-bottom: 0.5rem;
+    background-color: #e7f4ea;
+    border: 1px solid #1e8e3e;
+    font-family: monospace;
+}
+
+.atajo-1 {
+    padding: 1rem;
+}
+
+.atajo-2 {
+    padding: 0.5rem 2rem;
+}
+
+.atajo-4 {
+    padding: 0.25rem 1rem 1.5rem 3rem;
+}
+
+/* ================================================================
+   4. TARJETA: bordes redondeados, sombra y centrado
+   ================================================================ */
+.tarjeta {
+    max-width: 320px;
+
+    /* margin: 0 auto centra horizontalmente una caja de bloque
+       que tenga un ancho definido. */
+    margin: 0 auto;
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+
+    /* border-radius redondea las esquinas. */
+    border-radius: 12px;
+
+    /* box-shadow: desplazamiento-x  desplazamiento-y  desenfoque  color */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.tarjeta h3 {
+    margin: 0 0 0.25rem; /* quita el margin por defecto de arriba */
+    color: #6000af;
+}
+
+.tarjeta p {
+    margin: 0;
+}
+
+/* ================================================================
+   5. MEDIDAS
+     px  → fija. Bordes y detalles.
+     %   → relativa al ancho del PADRE. Contenedores.
+     rem → relativa al tamaño de letra raíz (16px). Textos y espacios.
+     em  → relativa al tamaño de letra del propio elemento.
+     vw / vh → % del ancho / alto de la ventana.
+   ================================================================ */
+.barra {
+    margin-bottom: 0.5rem;
+    padding: 0.4rem;
+    color: #ffffff;
+    background-color: #6000af;
+    border-radius: 4px;
+}
+
+.barra-25 {
+    width: 25%;
+}
+
+.barra-50 {
+    width: 50%;
+}
+
+.barra-rem {
+    width: 20rem;
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Escribir un número sin unidad: width: 300; no funciona (excepto en 0).
+     - Confundir padding (interno) con margin (externo).
+     - Sumar mal el ancho real por olvidar box-sizing.
+     - Intentar centrar con margin: 0 auto un elemento sin ancho o en línea.
+
+   🔎 PARA PROFUNDIZAR
+     - MDN · El modelo de caja: https://developer.mozilla.org/es/docs/Learn/CSS/Building_blocks/The_box_model
+     - Generador de sombras: https://cssgenerator.org/box-shadow-css-generator.html
+     - Investiga: el colapso de márgenes (margin collapsing), overflow y las funciones min(), max() y clamp().
+   ================================================================ */

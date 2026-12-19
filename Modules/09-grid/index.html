@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 9 · CSS Grid</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 9 · CSS Grid</h1>
+            <p class="nota">
+                Organiza elementos en filas y columnas al mismo tiempo.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. Tres columnas iguales</h2>
+                <div class="rejilla">
+                    <div class="celda">1</div>
+                    <div class="celda">2</div>
+                    <div class="celda">3</div>
+                    <div class="celda">4</div>
+                    <div class="celda">5</div>
+                    <div class="celda">6</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>2. Columnas de distinto tamaño</h2>
+                <div class="rejilla-mixta">
+                    <div class="celda">200px</div>
+                    <div class="celda">1fr</div>
+                    <div class="celda">2fr</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. Ocupar varias columnas</h2>
+                <div class="rejilla">
+                    <div class="celda ancha">grid-column: span 2</div>
+                    <div class="celda">3</div>
+                    <div class="celda">4</div>
+                    <div class="celda ancha">grid-column: span 2</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. Galería que se adapta sola</h2>
+                <p class="nota">
+                    Cambia el ancho de la ventana: las columnas se ajustan sin
+                    media queries.
+                </p>
+                <div class="galeria">
+                    <div class="producto">Producto 1</div>
+                    <div class="producto">Producto 2</div>
+                    <div class="producto">Producto 3</div>
+                    <div class="producto">Producto 4</div>
+                    <div class="producto">Producto 5</div>
+                    <div class="producto">Producto 6</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>5. Estructura de página con áreas</h2>
+                <div class="pagina">
+                    <div class="zona-encabezado">header</div>
+                    <div class="zona-menu">nav</div>
+                    <div class="zona-principal">main</div>
+                    <div class="zona-lateral">aside</div>
+                    <div class="zona-pie">footer</div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

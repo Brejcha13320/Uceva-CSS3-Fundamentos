@@ -1,0 +1,147 @@
+/* ================================================================
+   MÓDULO 1 · SELECTORES
+   ================================================================
+   Al terminar, podrás:
+     - Seleccionar elementos por tipo, clase e id.
+     - Aplicar una misma regla a varios selectores.
+     - Usar selectores combinados y de atributo para ser más precisos.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   1. SELECTORES BÁSICOS
+   ================================================================ */
+
+/* Selector de TIPO (etiqueta): afecta a TODOS los <p> de la página. */
+p {
+    color: #444444;
+}
+
+/* Selector de CLASE: empieza con punto (.)
+   En el HTML se escribe SIN punto: class="destacado".
+   Afecta a todos los elementos que tengan esa clase. */
+.destacado {
+    background-color: #fff3c4;
+}
+
+/* Selector de ID: empieza con numeral (#)
+   Afecta al ÚNICO elemento con id="aviso".
+   Consejo: para dar estilo prefiere clases; reserva el id para anclas y JavaScript. */
+#aviso {
+    padding: 0.5rem;
+    background-color: #ffe3e0;
+    border-radius: 6px;
+}
+
+/* Selector UNIVERSAL: el asterisco (*) selecciona TODOS los elementos.
+   Úsalo con cuidado. La base de este archivo lo usa para box-sizing.
+   * { color: red; }   ← esto pondría rojo absolutamente todo */
+
+/* ================================================================
+   2. AGRUPACIÓN
+   Varios selectores separados por coma comparten la misma regla.
+   Evita repetir el mismo bloque de código varias veces.
+   ================================================================ */
+h1,
+h2,
+h3,
+h4 {
+    color: #6000af;
+}
+
+/* ================================================================
+   3. SELECTORES COMBINADOS
+   ================================================================ */
+
+/* DESCENDIENTE (espacio): todos los <a> dentro de .menu,
+   a CUALQUIER nivel (incluye los de la sublista). */
+.menu a {
+    color: #0c57d3;
+    font-weight: bold;
+}
+
+/* HIJO DIRECTO (>): solo los <li> que son hijos inmediatos de .lista.
+   Los <li> de la sublista NO cumplen, por eso no tienen el fondo. */
+.lista > li {
+    margin-bottom: 0.25rem;
+    background-color: #e6eefc;
+}
+
+/* HERMANO ADYACENTE (+): el <p> que va JUSTO después de un <h3>. */
+.noticia h3 + p {
+    font-style: italic;
+}
+
+/* HERMANO GENERAL (~): TODOS los <p> que vienen después de un <h3>,
+   siempre que compartan el mismo padre. */
+.noticia h3 ~ p {
+    color: #1e8e3e;
+}
+
+/* ================================================================
+   4. SELECTORES DE ATRIBUTO
+   Seleccionan elementos según sus atributos HTML.
+   ================================================================ */
+
+/* Solo los campos de tipo email. */
+input[type="email"] {
+    border: 2px solid #6000af;
+}
+
+/* Solo los enlaces que abren en otra pestaña. */
+a[target="_blank"] {
+    color: #e07a00;
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Escribir el punto en el HTML: class=".destacado" (va sin punto).
+     - Olvidar el punto en CSS: destacado { } busca una etiqueta <destacado>.
+     - Confundir el espacio (descendiente) con la coma (agrupación): "nav a" no es lo mismo que "nav, a".
+     - Repetir un id en la página: debe ser único.
+
+   🔎 PARA PROFUNDIZAR
+     - MDN · Selectores CSS: https://developer.mozilla.org/es/docs/Web/CSS/CSS_selectors
+     - Juego CSS Diner: https://flukeout.github.io/
+     - Investiga: los selectores de atributo con ^= (empieza por), $= (termina en) y *= (contiene).
+   ================================================================ */

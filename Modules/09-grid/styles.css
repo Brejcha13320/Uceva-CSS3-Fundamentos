@@ -1,0 +1,184 @@
+/* ================================================================
+   MÓDULO 9 · CSS GRID
+   ================================================================
+   Al terminar, podrás:
+     - Crear una rejilla con grid-template-columns y la unidad fr.
+     - Separar celdas con gap y hacer que una celda ocupe varias columnas.
+     - Construir una galería que se adapta sola con repeat(auto-fit, minmax()).
+     - Maquetar una página con grid-template-areas.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   GRID
+   Igual que Flexbox, se activa en el CONTENEDOR: display: grid.
+   Diferencia clave:
+     Flexbox → una dimensión (fila O columna)
+     Grid    → dos dimensiones (filas Y columnas)
+   Tip: en las DevTools aparece un botón "grid" que dibuja la rejilla.
+   ================================================================ */
+
+.celda,
+.producto {
+    padding: 1rem;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    background-color: #0c57d3;
+    border-radius: 8px;
+}
+
+/* ================================================================
+   1. COLUMNAS IGUALES
+   fr = "fracción" del espacio disponible.
+   1fr 1fr 1fr → tres columnas del mismo ancho.
+   repeat(3, 1fr) es lo mismo, más corto.
+   ================================================================ */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem; /* espacio entre filas y columnas */
+    margin-bottom: 0.75rem;
+}
+
+/* ================================================================
+   2. COLUMNAS DE DISTINTO TAMAÑO
+   Se pueden mezclar unidades: la primera fija y las otras reparten
+   lo que sobra (la tercera recibe el doble que la segunda).
+   ================================================================ */
+.rejilla-mixta {
+    display: grid;
+    grid-template-columns: 200px 1fr 2fr;
+    gap: 0.75rem;
+}
+
+/* ================================================================
+   3. OCUPAR VARIAS COLUMNAS
+   grid-column: span 2 → la celda ocupa dos columnas.
+   (grid-row: span 2 hace lo mismo con filas.)
+   ================================================================ */
+.ancha {
+    grid-column: span 2;
+    background-color: #6000af;
+}
+
+/* ================================================================
+   4. GALERÍA ADAPTABLE
+   repeat(auto-fit, minmax(180px, 1fr)) significa:
+     "crea tantas columnas como quepan, cada una de mínimo 180px
+      y máximo una fracción del espacio".
+   Resultado: responsive sin escribir media queries.
+   ================================================================ */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.producto {
+    padding: 2.5rem 1rem;
+    background-color: #6000af;
+}
+
+/* ================================================================
+   5. ÁREAS CON NOMBRE
+   grid-template-areas dibuja la página con palabras: cada cadena es
+   una fila y cada palabra una celda. Luego cada elemento elige su
+   área con grid-area.
+   ================================================================ */
+.pagina {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-areas:
+        "encabezado encabezado encabezado"
+        "menu       principal  lateral"
+        "pie        pie        pie";
+    gap: 0.5rem;
+}
+
+.pagina > div {
+    padding: 1rem;
+    color: #ffffff;
+    font-family: monospace;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.zona-encabezado {
+    grid-area: encabezado;
+    background-color: #6000af;
+}
+
+.zona-menu {
+    grid-area: menu;
+    background-color: #8a3fd1;
+}
+
+.zona-principal {
+    grid-area: principal;
+    min-height: 150px;
+    background-color: #0c57d3;
+}
+
+.zona-lateral {
+    grid-area: lateral;
+    background-color: #5b8def;
+}
+
+.zona-pie {
+    grid-area: pie;
+    background-color: #6000af;
+}
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Poner display: grid en las celdas en vez del contenedor.
+     - Escribir los nombres de grid-template-areas distinto a los de grid-area.
+     - En grid-template-areas, filas con distinto número de celdas: la regla deja de funcionar.
+     - Usar Grid para alinear unos pocos elementos en fila: ahí Flexbox es más simple.
+
+   🔎 PARA PROFUNDIZAR
+     - Juego Grid Garden: https://cssgridgarden.com/#es
+     - Guía visual de Grid (CSS-Tricks): https://css-tricks.com/snippets/css/complete-guide-grid/
+     - Investiga: grid-template-rows, grid-row, la diferencia entre auto-fit y auto-fill, y subgrid.
+   ================================================================ */

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 10 · Diseño responsive</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 10 · Diseño responsive</h1>
+            <p class="nota">
+                Una sola página que se adapta al celular, la tablet y el
+                computador.
+            </p>
+        </header>
+
+        <main>
+            <div class="contenedor">
+                <header class="encabezado">
+                    <strong>Mi portafolio</strong>
+                    <nav>
+                        <ul class="menu">
+                            <li><a href="#">Inicio</a></li>
+                            <li><a href="#">Horario</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </nav>
+                </header>
+
+                <p class="indicador">
+                    Estás viendo la versión para
+                    <strong class="dispositivo"></strong>. Cambia el ancho de la
+                    ventana o usa el modo dispositivo de las DevTools (Ctrl +
+                    Shift + M).
+                </p>
+
+                <div class="tarjetas">
+                    <article class="tarjeta">
+                        <h2>HTML</h2>
+                        <p>Estructura y contenido.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <h2>CSS</h2>
+                        <p>Apariencia y diseño.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <h2>JavaScript</h2>
+                        <p>Interactividad.</p>
+                    </article>
+                </div>
+
+                <figure class="foto">
+                    <img
+                        src="paisaje.svg"
+                        alt="Ilustración de montañas que se adapta al ancho de la pantalla"
+                    />
+                    <figcaption>
+                        La imagen nunca se sale de su contenedor gracias a
+                        max-width: 100%.
+                    </figcaption>
+                </figure>
+            </div>
+        </main>
+    </body>
+</html>

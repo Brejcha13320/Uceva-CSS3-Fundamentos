@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 1 · Selectores</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 1 · Selectores</h1>
+            <p class="nota">
+                Los selectores le dicen a CSS a qué elementos aplicar cada
+                regla.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. Selectores básicos</h2>
+                <p>
+                    Este párrafo no tiene clase ni id: lo estiliza el selector
+                    de tipo <code>p</code>.
+                </p>
+                <p class="destacado">
+                    Este párrafo tiene <code>class="destacado"</code>.
+                </p>
+                <p class="destacado">
+                    Este también: una clase se puede repetir.
+                </p>
+                <p id="aviso">
+                    Este párrafo tiene <code>id="aviso"</code>: es único en la
+                    página.
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>2. Agrupación</h2>
+                <h3>Un subtítulo h3</h3>
+                <h4>Un subtítulo h4</h4>
+                <p class="nota">
+                    h2, h3 y h4 comparten la misma regla gracias a la coma.
+                </p>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. Selectores combinados</h2>
+                <nav class="menu">
+                    <ul class="lista">
+                        <li><a href="#">Inicio</a></li>
+                        <li>
+                            <a href="#">Cursos</a>
+                            <ul>
+                                <li><a href="#">HTML</a></li>
+                                <li><a href="#">CSS</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <article class="noticia">
+                    <h3>Titular de la noticia</h3>
+                    <p>Primer párrafo: va justo después del h3.</p>
+                    <p>
+                        Segundo párrafo: es hermano del h3, pero no está justo
+                        después.
+                    </p>
+                </article>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. Selectores de atributo</h2>
+                <form>
+                    <p>
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" />
+                    </p>
+                    <p>
+                        <label for="correo">Correo:</label>
+                        <input type="email" id="correo" name="correo" />
+                    </p>
+                </form>
+                <p>
+                    <a
+                        href="https://developer.mozilla.org/es/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Enlace que abre otra pestaña</a
+                    >
+                    · <a href="#">Enlace normal</a>
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

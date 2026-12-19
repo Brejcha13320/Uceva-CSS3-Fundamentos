@@ -1,0 +1,128 @@
+/* ================================================================
+   MÓDULO 3 · CASCADA, HERENCIA Y ESPECIFICIDAD
+   ================================================================
+   Al terminar, podrás:
+     - Predecir qué regla se aplica cuando dos reglas chocan.
+     - Saber qué propiedades se heredan de padres a hijos.
+     - Calcular la especificidad de un selector y evitar !important.
+
+   Cómo estudiar este módulo: abre index.html con Live Server, lee cada
+   bloque de este archivo y cambia sus valores para ver qué pasa.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BASE DE LA PÁGINA DE EJEMPLO
+   Estas reglas solo dan un aspecto ordenado a la página y son iguales
+   en todos los módulos. El tema del módulo empieza más abajo.
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* se explica en el módulo 6 */
+}
+
+body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ejemplo {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed #c0c7d2;
+    border-radius: 8px;
+}
+
+.nota {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+code {
+    padding: 0 0.3em;
+    background-color: #f1e8fa;
+    border-radius: 4px;
+}
+
+/* ================================================================
+   1. CASCADA
+   Si dos reglas tienen la MISMA especificidad, gana la que está
+   más abajo en el archivo (o la de la hoja enlazada después).
+   ================================================================ */
+.cascada {
+    color: blue;
+}
+
+.cascada {
+    color: green; /* ← gana: está después */
+}
+
+/* ================================================================
+   2. HERENCIA
+   Algunas propiedades pasan automáticamente del padre a sus hijos.
+   SÍ se heredan (casi todas las de texto): color, font-family,
+   font-size, line-height, text-align…
+   NO se heredan (casi todas las de caja): margin, padding, border,
+   width, height, background…
+   Por eso basta con poner la fuente en body para toda la página.
+   ================================================================ */
+.herencia {
+    color: #6000af;
+    font-family: Georgia, serif;
+    border: 2px solid #6000af; /* este no lo heredan los hijos */
+}
+
+/* initial devuelve la propiedad a su valor por defecto. */
+.sin-heredar {
+    color: initial;
+}
+
+/* ================================================================
+   3. ESPECIFICIDAD
+   Si los selectores son DISTINTOS, gana el más específico, sin
+   importar el orden. Se cuenta así (id, clase, tipo):
+
+     p             → (0, 0, 1)   tipo
+     .resaltado    → (0, 1, 0)   clase, pseudo-clase o atributo
+     #intro        → (1, 0, 0)   id
+     p.resaltado   → (0, 1, 1)
+
+   Se comparan de izquierda a derecha: un id gana a cualquier
+   cantidad de clases. Por encima de todo está el estilo inline
+   (style="…") y, aún más arriba, !important.
+   ================================================================ */
+#intro {
+    color: #d83729; /* ← gana: (1, 0, 0) */
+}
+
+.resaltado {
+    color: #1e8e3e; /* (0, 1, 0) */
+}
+
+p {
+    font-size: 1.05rem; /* esta sí se aplica a todos los p: ninguna otra regla define font-size */
+}
+
+/* !important obliga a que una declaración gane siempre.
+   EVÍTALO: rompe la cascada y obliga a usar más !important para corregirlo.
+   Si lo necesitas, casi siempre el problema es un selector demasiado específico.
+
+   .resaltado { color: green !important; }   ← ganaría incluso al id */
+
+/* ================================================================
+   ⚠ ERRORES COMUNES
+     - Pensar que siempre gana la última regla: solo pasa si la especificidad es igual.
+     - Usar ids para dar estilo: luego cuesta sobrescribirlos con clases.
+     - Resolver todo con !important.
+     - Esperar que margin o border se hereden.
+
+   🔎 PARA PROFUNDIZAR
+     - MDN · Especificidad: https://developer.mozilla.org/es/docs/Web/CSS/Specificity
+     - MDN · Herencia: https://developer.mozilla.org/es/docs/Web/CSS/Inheritance
+     - Calculadora de especificidad: https://specificity.keegan.st/
+     - Investiga: los valores inherit, initial y unset, y qué son las capas (@layer).
+   ================================================================ */

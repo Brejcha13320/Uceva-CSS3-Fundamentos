@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Módulo 4 · Colores, fondos y variables</title>
+        <!-- Toda la explicación de este módulo está en los comentarios de styles.css -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <header>
+            <p><a href="../../index.html">← Volver al índice</a></p>
+            <h1>Módulo 4 · Colores, fondos y variables</h1>
+            <p class="nota">
+                Formas de escribir colores, fondos sólidos y degradados,
+                transparencia y variables CSS.
+            </p>
+        </header>
+
+        <main>
+            <section class="ejemplo">
+                <h2>1. El mismo morado, escrito de cuatro formas</h2>
+                <div class="muestras">
+                    <div class="muestra muestra-hex">Hexadecimal</div>
+                    <div class="muestra muestra-rgb">RGB</div>
+                    <div class="muestra muestra-hsl">HSL</div>
+                    <div class="muestra muestra-variable">Variable CSS</div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>2. Transparencia: rgba frente a opacity</h2>
+                <div class="fondo-cuadros">
+                    <div class="caja-rgba">
+                        rgba: solo el fondo es transparente
+                    </div>
+                    <div class="caja-opacity">
+                        opacity: todo es transparente, también el texto
+                    </div>
+                </div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>3. Degradados</h2>
+                <div class="degradado-lineal">linear-gradient</div>
+                <div class="degradado-radial">radial-gradient</div>
+            </section>
+
+            <section class="ejemplo">
+                <h2>4. Variables en acción</h2>
+                <p>
+                    Cambia el valor de <code>--color-primario</code> en
+                    styles.css y todo lo morado de la página cambiará a la vez.
+                </p>
+                <button class="boton-primario" type="button">
+                    Botón primario
+                </button>
+            </section>
+        </main>
+    </body>
+</html>
