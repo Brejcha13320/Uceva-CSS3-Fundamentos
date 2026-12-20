@@ -90,6 +90,10 @@ Allí encontrarás los requisitos por página, los estándares de ramas y commit
 - [CSS Reference](https://cssreference.io/)
 - [Validador de CSS del W3C](https://jigsaw.w3.org/css-validator/)
 
+## Créditos
+
+- Favicon: [logo oficial de CSS](https://github.com/CSS-Next/logo.css) creado por el CSS-Next Community Group, de dominio público (CC0 1.0).
+
 ## Autor
 
 Jesus David Mejia Vergara · Docente de Programación Web 1 · Facultad de Ingenierías, UCEVA.
